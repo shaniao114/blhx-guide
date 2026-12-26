@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>碧蓝航线 · 母港生活 v1.5｜实机展示与保姆级使用教程</title>
   <meta name="description" content="SillyTavern 碧蓝航线-母港生活 v1.5 角色卡与皮肤书 v1.5 实机界面展示、v1.4 至 v1.5 更新亮点、电脑与手机双端预览、3 分钟导入教学与常见问题排查。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="碧蓝航线 · 母港生活 v1.5｜实机展示与保姆级使用教程" />
+  <meta property="og:description" content="879 位舰娘档案 · 1,644 套衣柜换装 · 5 套内置交互终端（深海 HUD 港区经营 / 双层实景地图 / JUUSTAGRAM 悬浮手机 / 美化状态栏），附 3 分钟导入教学。" />
+  <meta property="og:image" content="https://shaniao114.github.io/blhx-guide/images/cover-hero.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="碧蓝航线 · 母港生活 v1.5｜实机展示与使用教程" />
+  <meta name="twitter:image" content="https://shaniao114.github.io/blhx-guide/images/cover-hero.jpg" />
   <style>
     :root {
       --bg-deep: #060c18;
@@ -379,12 +386,42 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
       padding: 10px 14px;
       background: rgba(9, 17, 34, 0.94);
       border-top: 1px solid var(--border);
       font-size: 13px;
       color: var(--text-sub);
+    }
+
+    .hero-switcher {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .hero-switch-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(16, 29, 52, 0.85);
+      color: var(--text-sub);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .hero-switch-btn:hover {
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .hero-switch-btn.active {
+      background: rgba(56, 189, 248, 0.2);
+      color: #ffffff;
+      border-color: var(--cyan);
     }
 
     .zoom-hint {
@@ -1191,11 +1228,14 @@
             </div>
           </div>
 
-          <figure class="hero-preview" data-lightbox-group="hero" data-src="images/pc-01-hq-secretary.webp" data-caption="港区经营终端 · 母港总览与秘书舰看板（支持特写/全景切换、缩放微调、全屏鉴赏与一键带她去聊天）">
-            <img src="images/pc-01-hq-secretary.webp" alt="碧蓝航线母港生活 v1.5 母港总览与秘书舰看板实机截图" />
+          <figure class="hero-preview" id="hero-preview-card" data-lightbox-group="hero" data-src="images/cover-hero.jpg" data-caption="碧蓝航线 · 母港生活 v1.5 主题封面（企业 / 克利夫兰 / 埃塞克斯 · 港区日常街头抓拍）">
+            <img id="hero-preview-img" src="images/cover-hero.jpg" alt="碧蓝航线母港生活 v1.5 主题封面：企业、克利夫兰、埃塞克斯港区日常" />
             <figcaption class="hero-preview-bar">
-              <span>实机画面：母港总览 · 秘书舰看板与一键收菜</span>
-              <span class="zoom-hint">点击放大查看 ↗</span>
+              <div class="hero-switcher" role="tablist" aria-label="首屏预览切换">
+                <button class="hero-switch-btn active" type="button" data-hero-mode="cover">主题封面</button>
+                <button class="hero-switch-btn" type="button" data-hero-mode="hud">实机母港看板</button>
+              </div>
+              <span class="zoom-hint">点击图片放大 ↗</span>
             </figcaption>
           </figure>
         </div>
@@ -1872,6 +1912,35 @@
           </article>
         `).join("");
       }
+
+      // 首屏「主题封面 / 实机母港看板」一键切换
+      const heroCard = document.getElementById("hero-preview-card");
+      const heroImg = document.getElementById("hero-preview-img");
+      const heroModes = {
+        cover: {
+          src: "images/cover-hero.jpg",
+          alt: "碧蓝航线母港生活 v1.5 主题封面：企业、克利夫兰、埃塞克斯港区日常",
+          caption: "碧蓝航线 · 母港生活 v1.5 主题封面（企业 / 克利夫兰 / 埃塞克斯 · 港区日常街头抓拍）"
+        },
+        hud: {
+          src: "images/pc-01-hq-secretary.webp",
+          alt: "碧蓝航线母港生活 v1.5 母港总览与秘书舰看板实机截图",
+          caption: "港区经营终端 · 母港总览与秘书舰看板（支持特写/全景切换、缩放微调、全屏鉴赏与一键带她去聊天）"
+        }
+      };
+      document.querySelectorAll(".hero-switch-btn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const m = heroModes[btn.dataset.heroMode];
+          if (!m) return;
+          document.querySelectorAll(".hero-switch-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          heroImg.src = m.src;
+          heroImg.alt = m.alt;
+          heroCard.dataset.src = m.src;
+          heroCard.dataset.caption = m.caption;
+        });
+      });
 
       // 分类标签点击
       document.querySelectorAll(".tab-btn").forEach(btn => {
