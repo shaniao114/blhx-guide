@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>碧蓝航线 · 母港生活 v1.5｜实机展示与保姆级使用教程</title>
+  <meta name="description" content="SillyTavern 碧蓝航线-母港生活 v1.5 角色卡与皮肤书 v1.4 实机界面展示、电脑与手机双端预览、3 分钟导入教学与常见问题排查。" />
+  <style>
+    :root {
+      --bg-deep: #060c18;
+      --bg-base: #0b1426;
+      --bg-card: #101d34;
+      --bg-card-hover: #152746;
+      --bg-elevated: #172b4d;
+      --border: rgba(96, 165, 250, 0.22);
+      --border-strong: rgba(56, 189, 248, 0.48);
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.14);
+      --gold: #f0b95b;
+      --gold-soft: rgba(240, 185, 91, 0.15);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.14);
+      --text-main: #edf4ff;
+      --text-sub: #a9bddb;
+      --text-muted: #768eb3;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --shadow-card: 0 14px 36px rgba(2, 6, 16, 0.45);
+      --max-w: 1200px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-deep);
+      color: var(--text-main);
+      font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 500px at 15% -5%, rgba(56, 189, 248, 0.14), transparent 65%),
+        radial-gradient(760px 460px at 88% 4%, rgba(240, 185, 91, 0.10), transparent 60%),
+        linear-gradient(180deg, #060c18 0%, #091224 45%, #060c18 100%);
+    }
+
+    a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* ===== 顶部导航 ===== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: rgba(6, 12, 24, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+      border: 1px solid rgba(125, 211, 252, 0.55);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.28);
+    }
+
+    .brand-ver {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(240, 185, 91, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 4px 0;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-links a {
+      color: var(--text-sub);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-main);
+      background: rgba(56, 189, 248, 0.16);
+      text-decoration: none;
+    }
+
+    /* ===== 容器与区块 ===== */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 64px 0;
+      scroll-margin-top: 72px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 5px;
+      height: 24px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, var(--cyan), var(--gold));
+      flex-shrink: 0;
+    }
+
+    .section-desc {
+      margin: 6px 0 0;
+      color: var(--text-sub);
+      font-size: 15px;
+      max-width: 720px;
+    }
+
+    /* ===== 首屏 Hero ===== */
+    .hero {
+      padding: 48px 0 56px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.8), transparent 90%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(16, 29, 52, 0.85);
+      color: var(--text-sub);
+    }
+
+    .pill.gold {
+      color: var(--gold);
+      background: var(--gold-soft);
+      border-color: rgba(240, 185, 91, 0.4);
+    }
+
+    .pill.cyan {
+      color: #7dd3fc;
+      background: var(--cyan-soft);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(30px, 4.2vw, 44px);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero-lead {
+      margin: 0 0 24px;
+      font-size: 16px;
+      color: var(--text-sub);
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: var(--radius-md);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f0b95b, #d98e2b);
+      color: #111827;
+      box-shadow: 0 8px 24px rgba(240, 185, 91, 0.28);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 10px 28px rgba(240, 185, 91, 0.4);
+    }
+
+    .btn-secondary {
+      background: rgba(56, 189, 248, 0.12);
+      color: #e0f2fe;
+      border-color: rgba(56, 189, 248, 0.42);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(56, 189, 248, 0.22);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: rgba(16, 29, 52, 0.78);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .stat-num em {
+      font-style: normal;
+      color: var(--cyan);
+      font-size: 14px;
+      margin-left: 2px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .hero-preview {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(56, 189, 248, 0.12);
+      cursor: zoom-in;
+    }
+
+    .hero-preview img {
+      width: 100%;
+      height: auto;
+      transition: transform 0.35s ease;
+    }
+
+    .hero-preview:hover img {
+      transform: scale(1.018);
+    }
+
+    .hero-preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      background: rgba(9, 17, 34, 0.94);
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    .zoom-hint {
+      color: var(--cyan);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* ===== 核心亮点条 ===== */
+    .feature-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .feature-mini {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .feature-mini:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .feature-mini-icon {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .feature-mini h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .feature-mini p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.55;
+    }
+
+    /* ===== PC 实机画廊与分类筛选 ===== */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      background: var(--bg-card);
+      color: var(--text-sub);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(14, 165, 233, 0.14));
+      color: #ffffff;
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+
+    .tab-count {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 12px;
+      opacity: 0.78;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .shot-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .shot-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+
+    .shot-card.wide {
+      grid-column: span 2;
+    }
+
+    .shot-thumb {
+      position: relative;
+      background: #070e1c;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .shot-card.wide .shot-thumb {
+      aspect-ratio: 16 / 9;
+    }
+
+    .shot-card.tall-ui .shot-thumb {
+      aspect-ratio: 4 / 3;
+    }
+
+    .shot-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.35s ease;
+    }
+
+    .shot-card:hover .shot-thumb img {
+      transform: scale(1.025);
+    }
+
+    .shot-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(6, 12, 24, 0.84);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      color: #bae6fd;
+      backdrop-filter: blur(6px);
+    }
+
+    .shot-badge.new-tag {
+      border-color: rgba(240, 185, 91, 0.65);
+      color: var(--gold);
+    }
+
+    .shot-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .shot-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .shot-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-sub);
+    }
+
+    /* ===== 手机端专属竖屏画廊 ===== */
+    .mobile-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .phone-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 10px 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .phone-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+
+    .phone-screen {
+      border-radius: 12px;
+      overflow: hidden;
+      background: #050a14;
+      aspect-ratio: 9 / 17.5;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      cursor: zoom-in;
+    }
+
+    .phone-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.3s ease;
+    }
+
+    .phone-card:hover .phone-screen img {
+      transform: scale(1.02);
+    }
+
+    .phone-caption {
+      padding: 0 4px;
+    }
+
+    .phone-caption strong {
+      display: block;
+      font-size: 14px;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+
+    .phone-caption span {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+
+    /* ===== 3分钟导入教程 ===== */
+    .callout {
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 26px;
+      border: 1px solid rgba(240, 185, 91, 0.42);
+      background: linear-gradient(135deg, rgba(240, 185, 91, 0.12), rgba(16, 29, 52, 0.92));
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .callout-icon {
+      font-size: 22px;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    .callout h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      color: var(--gold);
+    }
+
+    .callout p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--text-main);
+    }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 24px;
+      align-items: start;
+      box-shadow: var(--shadow-card);
+    }
+
+    .step-card.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .step-header h3 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .step-text {
+      color: var(--text-sub);
+      font-size: 14.5px;
+    }
+
+    .step-text p {
+      margin: 0 0 10px;
+    }
+
+    .step-text ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    .step-text li {
+      margin-bottom: 7px;
+    }
+
+    .step-media {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tut-shot {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #070e1c;
+      cursor: zoom-in;
+    }
+
+    .tut-shot img {
+      width: 100%;
+      height: auto;
+    }
+
+    .tut-shot figcaption {
+      padding: 8px 12px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      background: rgba(8, 15, 29, 0.92);
+      border-top: 1px solid var(--border);
+    }
+
+    .script-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 13.5px;
+    }
+
+    .script-table th,
+    .script-table td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .script-table th {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+
+    .tag-must, .tag-opt {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tag-must {
+      color: var(--green);
+      background: var(--green-soft);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .tag-opt {
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(240, 185, 91, 0.35);
+    }
+
+    .param-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .param-item {
+      background: rgba(9, 17, 34, 0.78);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .param-label {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .param-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--cyan);
+      margin-bottom: 4px;
+    }
+
+    .param-note {
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    /* ===== 游玩速查卡片 ===== */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .guide-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+
+    .guide-card h3 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .guide-card p,
+    .guide-card li {
+      font-size: 14px;
+      color: var(--text-sub);
+    }
+
+    .guide-card ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+
+    .guide-card li {
+      margin-bottom: 6px;
+    }
+
+    .copy-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .copy-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: rgba(6, 12, 24, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      color: #e0f2fe;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .copy-chip:hover {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--cyan);
+    }
+
+    .copy-chip .copy-tip {
+      font-family: inherit;
+      font-size: 11px;
+      color: var(--cyan);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.92em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(56, 189, 248, 0.12);
+      color: #bae6fd;
+    }
+
+    /* ===== FAQ 手风琴 ===== */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    details.faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color 0.18s ease;
+    }
+
+    details.faq-item[open] {
+      border-color: var(--border-strong);
+    }
+
+    details.faq-item summary {
+      list-style: none;
+      padding: 16px 20px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--cyan);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    details.faq-item[open] summary::after {
+      transform: rotate(45deg);
+    }
+
+    .faq-body {
+      padding: 0 20px 18px;
+      font-size: 14.5px;
+      color: var(--text-sub);
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      padding-top: 14px;
+    }
+
+    .faq-body p {
+      margin: 0 0 8px;
+    }
+    .faq-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ===== 页脚 ===== */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 48px;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      background: rgba(5, 10, 20, 0.65);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-inner strong {
+      color: var(--text-sub);
+    }
+
+    /* ===== 全屏图片灯箱 ===== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(3, 7, 16, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lb-stage {
+      position: relative;
+      max-width: min(94vw, 1380px);
+      max-height: 82vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lb-stage img {
+      max-width: 100%;
+      max-height: 82vh;
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .lb-caption {
+      margin-top: 14px;
+      max-width: 820px;
+      text-align: center;
+      font-size: 14.5px;
+      color: var(--text-main);
+    }
+
+    .lb-counter {
+      color: var(--cyan);
+      font-weight: 700;
+      margin-right: 10px;
+    }
+
+    .lb-btn {
+      position: fixed;
+      background: rgba(16, 29, 52, 0.88);
+      color: #fff;
+      border: 1px solid rgba(125, 211, 252, 0.42);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.16s ease, transform 0.16s ease;
+    }
+
+    .lb-btn:hover {
+      background: rgba(56, 189, 248, 0.28);
+      transform: scale(1.06);
+    }
+
+    .lb-close { top: 18px; right: 20px; }
+    .lb-prev { left: 18px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 18px; top: 50%; transform: translateY(-50%); }
+    .lb-prev:hover, .lb-next:hover { transform: translateY(-50%) scale(1.06); }
+
+    /* ===== 响应式适配 ===== */
+    @media (max-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .feature-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .mobile-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .step-card {
+        grid-template-columns: 1fr;
+      }
+      .param-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      section {
+        padding: 44px 0;
+      }
+      .topbar-inner {
+        padding: 0 14px;
+      }
+      .container {
+        padding: 0 14px;
+      }
+      .stats-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .feature-strip {
+        grid-template-columns: 1fr;
+      }
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .shot-card.wide {
+        grid-column: span 1;
+      }
+      .mobile-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .guide-grid {
+        grid-template-columns: 1fr;
+      }
+      .param-grid {
+        grid-template-columns: 1fr;
+      }
+      .step-card {
+        padding: 18px 16px;
+      }
+      .lb-prev { left: 8px; }
+      .lb-next { right: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 顶部导航栏 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">⚓</div>
+        <span>碧蓝航线 · 母港生活</span>
+        <span class="brand-ver">v1.5</span>
+      </div>
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#overview">亮点总览</a>
+        <a href="#pc-showcase">电脑端实机</a>
+        <a href="#mobile-showcase">手机端适配</a>
+        <a href="#tutorial">3分钟导入教程</a>
+        <a href="#quick-guide">玩法速查</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 首屏总览 -->
+    <section class="hero" id="overview">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-tags">
+              <span class="pill gold">主卡 v1.5 + 独立皮肤书 v1.4</span>
+              <span class="pill cyan">电脑 / 手机双端自适应</span>
+              <span class="pill">SillyTavern 角色卡</span>
+            </div>
+            <h1>碧蓝航线 · <span>母港生活 v1.5</span></h1>
+            <p class="hero-lead">
+              覆盖全阵营与多期联动的港区群像同人卡。内置 5 套可视化交互终端——从开局指挥室、美化状态栏与换装衣柜，到 JUUSTAGRAM 悬浮手机、深海 HUD 港区经营，以及全新的双层港区与全球 3D 实景地图。
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#tutorial">3 分钟导入与配置教程</a>
+              <a class="btn btn-secondary" href="#pc-showcase">浏览全部实机截图</a>
+            </div>
+            <div class="stats-row">
+              <div class="stat-box">
+                <div class="stat-num">879<em>位</em></div>
+                <div class="stat-label">可扮演舰娘档案</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num">1,644<em>套</em></div>
+                <div class="stat-label">衣柜可切换皮肤</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num">5<em>套</em></div>
+                <div class="stat-label">内置前端交互脚本</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num">1,633<em>条</em></div>
+                <div class="stat-label">独立皮肤书条目</div>
+              </div>
+            </div>
+          </div>
+
+          <figure class="hero-preview" data-lightbox-group="hero" data-src="images/pc-01-hq-secretary.webp" data-caption="港区经营终端 · 母港总览与秘书舰看板（支持特写/全景切换、缩放微调、全屏鉴赏与一键带她去聊天）">
+            <img src="images/pc-01-hq-secretary.webp" alt="碧蓝航线母港生活 v1.5 母港总览与秘书舰看板实机截图" />
+            <figcaption class="hero-preview-bar">
+              <span>实机画面：母港总览 · 秘书舰看板与一键收菜</span>
+              <span class="zoom-hint">点击放大查看 ↗</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="feature-strip">
+          <div class="feature-mini">
+            <div class="feature-mini-icon">🏛️</div>
+            <h3>深海 HUD 港区经营</h3>
+            <p>秘书舰看板、后宅 6 床位挂机、誓约殿堂、科研 2.0、经典海域打捞、建造与每日轮换商店全套闭环。</p>
+          </div>
+          <div class="feature-mini">
+            <div class="feature-mini-icon">🗺️</div>
+            <h3>双层港区与世界实景图</h3>
+            <p>v1.5 新增：母港航拍全景与 6 大分区下钻，还能切到全球 3D 航图定位 14 处世界地标一键转场。</p>
+          </div>
+          <div class="feature-mini">
+            <div class="feature-mini-icon">📱</div>
+            <h3>JUUSTAGRAM 悬浮手机</h3>
+            <p>支持动态、AI 舰娘自动评论、私聊立绘背景、自定义建群，桌面弹窗与手机全屏自动切换。</p>
+          </div>
+          <div class="feature-mini">
+            <div class="feature-mini-icon">👗</div>
+            <h3>美化状态栏 + 换装衣柜</h3>
+            <p>正文状态栏自动重绘为战术卡片，右上角直接打开舰娘衣柜点选换装，联动独立皮肤书补全外貌与台词。</p>
+          </div>
+          <div class="feature-mini">
+            <div class="feature-mini-icon">🧭</div>
+            <h3>1 楼指挥室定制开局</h3>
+            <p>进聊天即可浏览阵营世界观、搜索全舰队皮肤大立绘，并自由选择 4 档就任时间与初始好感阶段。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 电脑端实机展示 -->
+    <section id="pc-showcase">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">电脑端实机界面展示</h2>
+            <p class="section-desc">以下均为 SillyTavern 内实机截屏，按功能模块分类；点击任意图片可进入全屏高清灯箱并用键盘左右键翻页。</p>
+          </div>
+        </div>
+
+        <div class="filter-tabs" role="tablist" aria-label="电脑端界面分类">
+          <button class="tab-btn active" type="button" data-filter="featured">全部精选<span class="tab-count">10</span></button>
+          <button class="tab-btn" type="button" data-filter="hq">港区经营终端<span class="tab-count">13</span></button>
+          <button class="tab-btn" type="button" data-filter="map">双层实景地图<span class="tab-count">2</span></button>
+          <button class="tab-btn" type="button" data-filter="ui">指挥室与状态栏<span class="tab-count">7</span></button>
+          <button class="tab-btn" type="button" data-filter="phone">JUUSTAGRAM 手机<span class="tab-count">3</span></button>
+        </div>
+
+        <div class="gallery-grid" id="pc-gallery"></div>
+      </div>
+    </section>
+
+    <!-- 手机端自适应实机展示 -->
+    <section id="mobile-showcase">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">手机端竖屏自适应实机展示</h2>
+            <p class="section-desc">同一套脚本自动检测屏幕宽度：窄屏自动切为全屏视图与底部导航栏，不用单独安装手机版脚本。以下精选 12 个常用界面实机截图：</p>
+          </div>
+        </div>
+
+        <div class="mobile-grid" id="mobile-gallery"></div>
+      </div>
+    </section>
+
+    <!-- 3 分钟保姆级导入教程 -->
+    <section id="tutorial">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">3 分钟导入与配置教程</h2>
+            <p class="section-desc">照着下面 4 步走，新手也能一次点亮全部 5 套界面与 1,633 套独立皮肤书。</p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <div class="callout-icon">📌</div>
+          <div>
+            <h3>先核对文件：v1.5 主卡配 v1.4 皮肤书是完全正常的！</h3>
+            <p>
+              本卡由两个文件组成：主卡 <code>碧蓝航线-母港生活-v1.5.json</code>（约 17.5 MB）和独立皮肤书 <code>碧蓝航线-母港生活-皮肤书-v1.4.json</code>（约 3.85 MB）。两者版本号不同不是发错了，而是皮肤书沿用 v1.4 命名并已同步最新换装条目，请放心一起使用。
+            </p>
+          </div>
+        </div>
+
+        <div class="steps-list">
+          <!-- 步骤 1 -->
+          <div class="step-card single-col">
+            <div>
+              <div class="step-header">
+                <div class="step-num">1</div>
+                <h3>确认已安装并启用「酒馆助手（Tavern Helper）」扩展</h3>
+              </div>
+              <div class="step-text">
+                <p>本卡的指挥室、状态栏卡片、悬浮手机、港区经营终端和实景地图都依赖 <strong>酒馆助手（Tavern Helper / JS-Slash-Runner）</strong> 扩展运行。</p>
+                <ul>
+                  <li>如果没有安装或未启用酒馆助手，进聊天后 1 楼只会显示干巴巴的 <code>[[AZL_COMMAND_CENTER]]</code> 占位文字，右下角也不会出现任何按钮。</li>
+                  <li>如果你之前装过本卡的旧版本（如 v1.3 / v1.4），建议先在世界书里删掉旧版世界书再导入新版，避免触发旧条目。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- 步骤 2 -->
+          <div class="step-card">
+            <div>
+              <div class="step-header">
+                <div class="step-num">2</div>
+                <h3>导入主卡，并核对全部 5 个角色脚本开关</h3>
+              </div>
+              <div class="step-text">
+                <p>像平时导入普通角色卡一样，把 <code>碧蓝航线-母港生活-v1.5.json</code> 导入 SillyTavern（文件约 17.5 MB，点击导入后请耐心等几秒，不要重复点击）。</p>
+                <p>导入完成后，打开<strong>酒馆助手 → 角色脚本</strong>，确认顶部总开关和下方 5 个脚本处于开启状态（参考右侧实机截图）：</p>
+                <table class="script-table">
+                  <thead>
+                    <tr>
+                      <th>脚本名称</th>
+                      <th>建议</th>
+                      <th>说明</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>碧蓝航线指挥室界面</td>
+                      <td><span class="tag-must">必开</span></td>
+                      <td>渲染 1 楼指挥室与开局定制</td>
+                    </tr>
+                    <tr>
+                      <td>碧蓝航线悬浮手机（电脑/手机自适应）</td>
+                      <td><span class="tag-must">必开</span></td>
+                      <td>右下角手机图标，打开 JUUSTAGRAM</td>
+                    </tr>
+                    <tr>
+                      <td>碧蓝航线状态栏</td>
+                      <td><span class="tag-must">必开</span></td>
+                      <td>将正文状态栏重绘为卡片与换装衣柜</td>
+                    </tr>
+                    <tr>
+                      <td>碧蓝航线港区经营</td>
+                      <td><span class="tag-opt">默认开</span></td>
+                      <td>右下角 🏛️ 按钮，纯剧情党可按需关闭</td>
+                    </tr>
+                    <tr>
+                      <td>碧蓝航线·港区与世界实景地图</td>
+                      <td><span class="tag-opt">默认开</span></td>
+                      <td>母港全景与全球 3D 航图，可按需关闭</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="step-media">
+              <figure class="tut-shot" data-lightbox-group="tutorial" data-src="images/tut-01-scripts.webp" data-caption="步骤 2 核对图：酒馆助手「角色脚本」面板中，总开关与全部 5 个脚本均已打开">
+                <img src="images/tut-01-scripts.webp" alt="酒馆助手角色脚本 5 个脚本开关实机截图" loading="lazy" />
+                <figcaption>核对位置：酒馆助手「角色脚本」里应能看到这 5 条并全部开启（点击大图）</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <!-- 步骤 3 -->
+          <div class="step-card">
+            <div>
+              <div class="step-header">
+                <div class="step-num">3</div>
+                <h3>导入独立皮肤书，并绑定或勾选启用</h3>
+              </div>
+              <div class="step-text">
+                <p><strong>注意：皮肤书是世界书，不是角色卡！</strong> 不要在角色列表里导入它，否则会报错。</p>
+                <ul>
+                  <li>打开酒馆顶部的<strong>世界书（World Info）</strong>页面，点击右上角导入按钮，选择 <code>碧蓝航线-母港生活-皮肤书-v1.4.json</code>（导入后可以看到一千六百余条皮肤条目）。</li>
+                  <li><strong>启用方式（二选一，推荐方式一）</strong>：
+                    <br />方式一：打开角色卡面板，点击角色名下方<strong>纯地球右侧的「带地球书本图标」</strong>（左起第 4 个按钮，管理附加世界书；纯地球是卡内自带主世界书），把皮肤书添加到「附加世界书」中，这样只在玩这张卡时生效。
+                    <br />方式二：直接在世界书页面的全局激活列表里勾选该皮肤书。</li>
+                  <li><strong>不装皮肤书能不能玩？</strong>可以正常玩，但 AI 只看得到角色条目里的“皮肤名 + 一句话简描”；装上皮肤书后，AI 才能拿到每套换装的完整外貌描写与专属台词。</li>
+                </ul>
+              </div>
+            </div>
+            <div class="step-media">
+              <figure class="tut-shot" data-lightbox-group="tutorial" data-src="images/tut-02-skinbook.webp" data-caption="步骤 3 图一：在酒馆「世界书」页面导入碧蓝航线-母港生活-皮肤书-v1.4">
+                <img src="images/tut-02-skinbook.webp" alt="世界书页面导入皮肤书 v1.4 截图" loading="lazy" />
+                <figcaption>1）在「世界书」栏导入 皮肤书-v1.4.json（右侧带箭头图标为导入按钮）</figcaption>
+              </figure>
+              <figure class="tut-shot" data-lightbox-group="tutorial" data-src="images/tut-03-card-bind.webp" data-caption="步骤 3 图二：在角色卡界面点击纯地球右侧的「带地球书本图标」（左起第 4 个按钮），将皮肤书添加为本卡的附加世界书">
+                <img src="images/tut-03-card-bind.webp" alt="角色卡顶部按钮栏绑定附加世界书截图" loading="lazy" />
+                <figcaption>2）在角色卡页点纯地球右侧的「带地球书本图标」（左起第 4 个按钮），将皮肤书设为本卡的附加世界书</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <!-- 步骤 4 -->
+          <div class="step-card">
+            <div>
+              <div class="step-header">
+                <div class="step-num">4</div>
+                <h3>调整推荐参数，在 1 楼指挥室定制开局</h3>
+              </div>
+              <div class="step-text">
+                <p>由于角色档案丰富且含舰级索引，建议按下面参数微调酒馆设置，群像场景下更稳、也更省 Token：</p>
+                <div class="param-grid">
+                  <div class="param-item">
+                    <div class="param-label">上下文长度</div>
+                    <div class="param-val">16K～32K</div>
+                    <div class="param-note">单人 16K 起步，群像建议 32K</div>
+                  </div>
+                  <div class="param-item">
+                    <div class="param-label">世界书扫描深度</div>
+                    <div class="param-val">4～6 层</div>
+                    <div class="param-note">兼顾连贯性与触发精准度</div>
+                  </div>
+                  <div class="param-item">
+                    <div class="param-label">最大注入条目</div>
+                    <div class="param-val">6～8 条</div>
+                    <div class="param-note">防止群像同时炸 Token</div>
+                  </div>
+                  <div class="param-item">
+                    <div class="param-label">采样温度</div>
+                    <div class="param-val">0.8～1.0</div>
+                    <div class="param-note">搭配稳定输出格式的预设</div>
+                  </div>
+                </div>
+                <p style="margin-top: 14px;">设置好后点进聊天：在 1 楼指挥室点击<strong>「指挥官就任 / 定制开局」</strong>，填好称呼并选一档就任时间（初次来港 / 就任一段时间 / 就任较久 / 已建立深厚关系），就能正式启航！</p>
+              </div>
+            </div>
+            <div class="step-media">
+              <figure class="tut-shot" data-lightbox-group="tutorial" data-src="images/ui-04-command-setup.webp" data-caption="步骤 4 实机图：在 1 楼指挥室「指挥官就任」填写扮演身份并选择 4 档就任时间">
+                <img src="images/ui-04-command-setup.webp" alt="1楼指挥室指挥官就任定制开局界面" loading="lazy" />
+                <figcaption>开局先在指挥室选好就任时间，系统会自动按所选阶段设定初始好感与关系</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 玩法速查 -->
+    <section id="quick-guide">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">常用玩法与语法速查</h2>
+            <p class="section-desc">记不住也没关系，把这几条留作手边小抄，遇到换装、同名舰娘或升级存档时查一眼就行。</p>
+          </div>
+        </div>
+
+        <div class="guide-grid">
+          <div class="guide-card">
+            <h3>👗 怎么给舰娘换装 / 切换形态？</h3>
+            <ul>
+              <li><strong>最省事：</strong>直接点状态栏 NPC 卡片右上角的<strong>「衣柜」</strong>按钮，看缩略图点选即可换装并联动皮肤书。</li>
+              <li><strong>手动指定：</strong>在聊天或状态栏里写 <code>皮肤：皮肤名</code>（完整照抄角色条目【可用皮肤】里的名字）。</li>
+              <li><strong>Ⅱ型 / Zwei / CV 合并规则：</strong>不另设重复角色，统一作为本体皮肤切换。例如：约克城Ⅱ = 约克城 + <code>皮肤：Ⅱ型</code>；俾斯麦Zwei = 俾斯麦 + <code>皮肤：Zwei</code>；天城CV = 天城 + <code>皮肤：CV</code>。</li>
+            </ul>
+            <div class="copy-row">
+              <button class="copy-chip" type="button" data-copy="皮肤：Ⅱ型">皮肤：Ⅱ型 <span class="copy-tip">复制</span></button>
+              <button class="copy-chip" type="button" data-copy="皮肤：Zwei">皮肤：Zwei <span class="copy-tip">复制</span></button>
+              <button class="copy-chip" type="button" data-copy="皮肤：CV">皮肤：CV <span class="copy-tip">复制</span></button>
+            </div>
+          </div>
+
+          <div class="guide-card">
+            <h3>🏷️ 同名角色怎么区分？</h3>
+            <ul>
+              <li>状态栏里通过 <code>姓名：角色名</code> 精准触发该舰娘的完整档案。</li>
+              <li>皇家驱逐舰「新月」直接写 <code>新月</code>，重樱驱逐舰「新月」请写 <code>新月JP</code>，避免串档和立绘错位。</li>
+              <li>好感度统一按原版游戏口径 <strong>0–200</strong> 计算（100 可在誓约殿堂消耗誓约之戒缔结誓约），舰船等级上限 <strong>125</strong>。</li>
+            </ul>
+            <div class="copy-row">
+              <button class="copy-chip" type="button" data-copy="新月">新月 <span class="copy-tip">复制</span></button>
+              <button class="copy-chip" type="button" data-copy="新月JP">新月JP <span class="copy-tip">复制</span></button>
+            </div>
+          </div>
+
+          <div class="guide-card">
+            <h3>🧭 五大界面入口都在哪？</h3>
+            <ul>
+              <li><strong>1 楼指挥室：</strong>新开聊天的第一条消息，顶部有四个快捷按钮直达经营/手机/地图/定制开局。</li>
+              <li><strong>JUUSTAGRAM 悬浮手机：</strong>聊天页面右下角的<strong>手机悬浮图标</strong>；支持动态、私聊、热点与联系人右上角 <code>☰</code> 新建群聊。</li>
+              <li><strong>港区经营终端：</strong>聊天页面右下角的 <strong>🏛️ 悬浮图标</strong>；纯想谈恋爱看看板的指挥官，可在母港内切换「日常模式」，照样保留秘书舰看板、后宅与誓约。</li>
+              <li><strong>双层实景地图：</strong>可从指挥室按钮、或对话状态栏右上角「实景地图」入口直接打开。</li>
+            </ul>
+          </div>
+
+          <div class="guide-card">
+            <h3>💾 旧版升级与存档备份提醒</h3>
+            <ul>
+              <li>港区经营数据保存在当前浏览器的本地存储（<code>localStorage</code>，按不同聊天自动分桶），<strong>v1.5 100% 兼容旧档</strong>。</li>
+              <li>如果你要<strong>更换设备、换浏览器或清理浏览器缓存</strong>，请先打开港区经营面板的「设置」导出存档备份，避免进度丢失。</li>
+              <li>卡内自带 3 条角色局部正则，会自动隐藏手机协议块，并剥离旧楼层提示词里的协议块（仅保留近 2 层），帮你省下不少 Token，请保持默认开启。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 常见问题 FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">常见问题排查（FAQ）</h2>
+            <p class="section-desc">遇到界面没出来、状态栏错位或图片加载慢，先对照这里排查，基本 1 分钟就能定位。</p>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>进聊天只看到「[[AZL_COMMAND_CENTER]]」，指挥室和右下角按钮全都没出现？</summary>
+            <div class="faq-body">
+              <p>99% 是<strong>酒馆助手（Tavern Helper）</strong>没安装、没启用，或者导入角色卡时没有把内置脚本一起打开。</p>
+              <p>请依次检查：① 扩展页面里已安装并启用酒馆助手；② 打开酒馆助手「角色脚本」面板，对照上方教程步骤 2 的截图，确认总开关和 5 个脚本都处于开启状态，然后刷新页面重试。</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>状态栏没有变成精美卡片，或者漏字段、格式乱了怎么办？</summary>
+            <div class="faq-body">
+              <p>状态栏美化脚本只负责把 AI 输出的 <code>&lt;details&gt;</code> 状态栏区块重绘为卡片，如果当前使用的模型太弱、或者预设抑制了格式输出，就可能漏写字段或格式错位。</p>
+              <p>建议切换遵循格式能力更强的模型，或者在预设里保留允许角色卡输出状态栏的规则，重新生成该楼层即可。</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>导入速度有点慢，或者群像场景 Token 涨得很快怎么办？</summary>
+            <div class="faq-body">
+              <p>主卡约 17.5 MB、皮肤书约 3.85 MB，首次导入与初次渲染需要几秒缓冲是正常现象，请勿连点。</p>
+              <p>群像聊天时如果同时提到多位舰娘或舰级，世界书可能一次激活多条档案。请把世界书「扫描深度」设为 <code>4～6</code>、「最大注入条目 / 预算」控制在 <code>6～8 条</code> 左右，就能显著降低单轮 Token 消耗。</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>少数立绘或头像加载很慢、甚至裂图是怎么回事？</summary>
+            <div class="faq-body">
+              <p>卡内立绘、头像与 Q 版优先读取 GitHub 的 AzurAssets 图库，缺图时自动回退碧蓝海事局 Wiki。如果大面积不显示图片，通常是当前网络访问 GitHub 图片资源不稳定，挂上稳定的网络环境后刷新即可恢复；极少数冷门联动角色本身缺少高清立绘，会使用 Wiki 图源兜底。</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>手机端游玩需要单独装脚本或改设置吗？</summary>
+            <div class="faq-body">
+              <p>不需要。v1.5 已经把桌面端和手机端合并为同一套自适应脚本，按屏幕宽度自动切换为手机全屏模式与底部导航栏，直接导入主卡即可双端通用。</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>碧蓝航线 · 母港生活 v1.5</strong> ｜ 作者：傻鸟 ｜ 非商业免费同人分享 · AI 辅助创作</div>
+      <div>《碧蓝航线》及相关角色与素材版权归 Yostar / Manjuu / 哔哩哔哩及各联动原作方所有；角色设定与台词参考「碧蓝海事局 Wiki」（CC BY-NC-SA 3.0）。禁止商业盈利、二次售卖、付费转载及未经许可的搬运拆改。</div>
+    </div>
+  </footer>
+
+  <!-- 全屏图片灯箱 -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片大图预览">
+    <button class="lb-btn lb-close" type="button" id="lb-close" aria-label="关闭大图">✕</button>
+    <button class="lb-btn lb-prev" type="button" id="lb-prev" aria-label="上一张">‹</button>
+    <div class="lb-stage">
+      <img id="lb-img" src="" alt="" />
+    </div>
+    <div class="lb-caption">
+      <span class="lb-counter" id="lb-counter"></span>
+      <span id="lb-text"></span>
+    </div>
+    <button class="lb-btn lb-next" type="button" id="lb-next" aria-label="下一张">›</button>
+  </div>
+
+  <script>
+    (function () {
+      const pcShots = [
+        // 港区经营终端 (13)
+        {
+          src: "images/pc-01-hq-secretary.webp",
+          cat: "hq",
+          featured: true,
+          wide: true,
+          badge: "港区经营 · 母港总览",
+          title: "秘书舰看板与一键收菜总控",
+          desc: "深海海军终端 HUD，支持高清立绘特写/全景切换、缩放微调与全屏鉴赏，食堂油井一键收取，还能直接「带她去聊天」。"
+        },
+        {
+          src: "images/map-01-port-panorama.webp",
+          cat: "map",
+          featured: true,
+          wide: true,
+          badge: "v1.5 新增 · 双层实景地图",
+          isNew: true,
+          title: "母港航拍全景与 6 大分区分层下钻",
+          desc: "俯瞰整座港区的白鹰、铁血、皇家、东煌、重樱与中央指挥部区域，查看实时在场舰娘坐标并一键「进入该区域」转场。"
+        },
+        {
+          src: "images/map-02-global-globe.webp",
+          cat: "map",
+          featured: true,
+          badge: "v1.5 新增 · 全球航图",
+          isNew: true,
+          title: "全球 3D 航图与 14 大世界地标",
+          desc: "从母港一键切到全球远航视角，支持按世界地标与航线快速跳转剧情舞台。"
+        },
+        {
+          src: "images/ui-06-status-card.webp",
+          cat: "ui",
+          featured: true,
+          tall: true,
+          badge: "状态栏美化",
+          title: "对话状态栏卡片（指挥官档案 + 舰娘详情）",
+          desc: "自动重绘正文状态栏，展示好感度 0–200、体力心情、服装细节与内心独白，右上角直达换装衣柜。"
+        },
+        {
+          src: "images/ui-07-wardrobe.webp",
+          cat: "ui",
+          featured: true,
+          tall: true,
+          badge: "换装衣柜",
+          title: "全角色可视化换装衣柜（1,644 套）",
+          desc: "直接预览该舰娘全部官方皮肤与场景分类，点击即可切换立绘并与独立皮肤书自动联动。"
+        },
+        {
+          src: "images/phone-01-feed.webp",
+          cat: "phone",
+          featured: true,
+          badge: "JUUSTAGRAM",
+          title: "港区动态与舰娘自然短评",
+          desc: "每回合剧情自动同步到悬浮手机动态，熟人舰娘按社交关系来点赞评论，支持 AI 续评互动。"
+        },
+        {
+          src: "images/phone-02-dm-chat.webp",
+          cat: "phone",
+          featured: true,
+          badge: "JUUSTAGRAM",
+          title: "舰娘私聊窗口与大立绘背景",
+          desc: "联系人名单与世界书 879 位角色同步，顶部支持原型 / Ⅱ型 / CV / Zwei 形态切换。"
+        },
+        {
+          src: "images/pc-05-shipyard-pr.webp",
+          cat: "hq",
+          featured: true,
+          badge: "科研系统 2.0",
+          title: "开发船坞（1～9 期 47 艘方案舰）",
+          desc: "完整还原一期至九期方案舰开发、蓝图强化、天运拟合与六维雷达属性。"
+        },
+        {
+          src: "images/pc-02-dorm.webp",
+          cat: "hq",
+          featured: true,
+          badge: "港区后宅",
+          title: "后宅宿舍 6 床位休整与投喂",
+          desc: "安排舰娘进后宅恢复心情（0–150）并挂机获取经验，直接盘活仓库里 5 种官方食物。"
+        },
+        {
+          src: "images/pc-06-campaign-drop.webp",
+          cat: "hq",
+          featured: true,
+          badge: "经典海域打捞",
+          title: "主线 1～14 章出击与经典打捞点",
+          desc: "完整收录 3-4 吃喝、6-4 夕立、8-4 摩耶等经典打捞海域，支持舰队编成与出货结算。"
+        },
+
+        // 其余全部 PC 模块截图
+        {
+          src: "images/pc-03-oath.webp",
+          cat: "hq",
+          badge: "誓约殿堂",
+          title: "0–200 好感条、赠礼升温与誓约仪式",
+          desc: "好感达到 100 即可消耗誓约之戒颁发誓约证书，并自动同步回对话剧情。"
+        },
+        {
+          src: "images/pc-04-lab-hub.webp",
+          cat: "hq",
+          badge: "科研大厅",
+          title: "五模块科研总入口",
+          desc: "集结舰队科技、军部研究室、开发船坞、装备研发与 META 研究室。"
+        },
+        {
+          src: "images/pc-07-build-pool.webp",
+          cat: "hq",
+          badge: "建造系统",
+          title: "轻型 / 重型 / 特型三建造池",
+          desc: "消耗心智魔方与物资建造舰娘，支持单抽、十连与建造队列管理。"
+        },
+        {
+          src: "images/pc-08-shop-featured.webp",
+          cat: "hq",
+          badge: "港区商店",
+          title: "推荐横幅、换装商店与限购礼包",
+          desc: "独立新版商店架构，分区清晰，涵盖每日轮换、月度核心与常驻 META 兑换。"
+        },
+        {
+          src: "images/pc-09-shop-supply.webp",
+          cat: "hq",
+          badge: "每日补给",
+          title: "军火 / 军需 / 舰队每日轮换补给",
+          desc: "不知火与明石看店的日常补给商店，心智魔方、强化教材与装备箱一应俱全。"
+        },
+        {
+          src: "images/pc-10-shop-gems.webp",
+          cat: "hq",
+          badge: "明石小卖部",
+          title: "红尖尖（钻石）补给界面彩蛋",
+          desc: "还原明石看板娘与经典首充双倍梗（当然全靠港区玩法免费玩，绝不真氪金）。"
+        },
+        {
+          src: "images/pc-11-archive-grid.webp",
+          cat: "hq",
+          badge: "全舰队图鉴",
+          title: "870+ 舰娘图鉴多维检索",
+          desc: "按阵营、稀有度、舰种快速筛选并查看全港区角色收录进度。"
+        },
+        {
+          src: "images/pc-12-archive-detail.webp",
+          cat: "hq",
+          badge: "角色详情",
+          title: "舰娘档案、六维雷达与技能改造",
+          desc: "点开任意舰娘即可查看完整立绘、数值雷达图、技能图标与改造状态。"
+        },
+        {
+          src: "images/pc-13-missions.webp",
+          cat: "hq",
+          badge: "任务中心",
+          title: "每日 / 每周 / 主线 / 成就一键领取",
+          desc: "自动追踪日常进度与 PT 里程碑奖励，经营养成循环顺滑。"
+        },
+        {
+          src: "images/ui-01-command-home.webp",
+          cat: "ui",
+          tall: true,
+          badge: "1 楼指挥室",
+          title: "母港指挥室总览与四大快捷入口",
+          desc: "开局第一楼即刻呈现，一键直达港区经营、悬浮手机、实景地图与定制开局。"
+        },
+        {
+          src: "images/ui-02-command-factions.webp",
+          cat: "ui",
+          tall: true,
+          badge: "世界观索引",
+          title: "碧蓝航线 / 赤色中轴全阵营卡片",
+          desc: "点击任意阵营卡片即可快速跳转到该阵营名册，群像点将超方便。"
+        },
+        {
+          src: "images/ui-03-command-skins.webp",
+          cat: "ui",
+          tall: true,
+          badge: "皮肤画廊",
+          title: "指挥室内置角色皮肤全览",
+          desc: "选定舰娘可浏览全部换装缩略图与高清大立绘，点底部按钮直接带入互动对话。"
+        },
+        {
+          src: "images/ui-04-command-setup.webp",
+          cat: "ui",
+          tall: true,
+          badge: "开局定制",
+          title: "指挥官身份与 4 档就任时间设定",
+          desc: "自由决定初次来港还是老牌指挥官开局，系统自动匹配初始好感与互动语气。"
+        },
+        {
+          src: "images/ui-05-status-brief.webp",
+          cat: "ui",
+          badge: "态势简报",
+          title: "顶部港区态势简报 + 地图直达按钮",
+          desc: "清晰展示当前时间、所在港区地点、天气与在场人员，点右上按钮直接定位实景地图。"
+        },
+        {
+          src: "images/phone-03-group-create.webp",
+          cat: "phone",
+          tall: true,
+          badge: "群聊功能",
+          title: "自定义新建港区群聊",
+          desc: "自由拉多位舰娘进群，设置群公告（同步写入 AI 提示）、群头像、聊天背景并支持导入导出。"
+        }
+      ];
+
+      const mobileShots = [
+        { src: "images/mob-01-hq-belfast.webp", title: "母港看板 · 贝尔法斯特", desc: "窄屏自动适配底部 5 键导航，单手也能轻松切秘书舰与收菜。" },
+        { src: "images/mob-02-command-entry.webp", title: "1 楼指挥室与悬浮入口", desc: "顶部四入口快捷切换，右下角常驻经营与手机悬浮球。" },
+        { src: "images/mob-03-fleet-roster.webp", title: "舰队名册按阵营检索", desc: "支持中文关键词搜舰娘，按白鹰/皇家/重樱等阵营一键筛选。" },
+        { src: "images/mob-04-dock-grid.webp", title: "船坞 2.0 竖卡网格", desc: "高清方头像 + 稀有度边框 + 等级角标，手机端浏览丝滑清晰。" },
+        { src: "images/mob-05-dorm.webp", title: "港区后宅宿舍", desc: "6 床位状态、心情值与挂机经验条一览无余。" },
+        { src: "images/mob-06-oath.webp", title: "誓约殿堂与赠礼", desc: "随时查看待誓约舰娘好感进度，一键赠礼升温。" },
+        { src: "images/mob-07-lab.webp", title: "科研系统大厅", desc: "手机端卡片式排布，舰队科技、研究室、开发船坞一键直达。" },
+        { src: "images/mob-08-shipyard.webp", title: "开发船坞详情", desc: "竖屏同样完整显示方案舰立绘与六维属性雷达图。" },
+        { src: "images/mob-09-sortie.webp", title: "出击与作战大厅", desc: "主线出击与大型作战入口分明，随时编队推图打捞。" },
+        { src: "images/mob-10-academy.webp", title: "战术学院技能研修", desc: "安排舰娘研修技能，教官看板与进度一目了然。" },
+        { src: "images/mob-11-juus-profile.webp", title: "JUUSTAGRAM 个人主页", desc: "手机全屏展示舰娘主页、好感等级、私聊与个人动态。" },
+        { src: "images/mob-12-juus-hot.webp", title: "港区热点新闻频道", desc: "随机刷新港区日常趣闻与多阵营舰娘互动热评。" }
+      ];
+
+      const pcGallery = document.getElementById("pc-gallery");
+      const mobileGallery = document.getElementById("mobile-gallery");
+      let currentFilter = "featured";
+
+      function renderPcGallery(filter) {
+        currentFilter = filter;
+        const list = filter === "featured"
+          ? pcShots.filter(s => s.featured)
+          : pcShots.filter(s => s.cat === filter);
+
+        pcGallery.innerHTML = list.map((s, idx) => `
+          <article class="shot-card ${s.wide && filter === 'featured' ? 'wide' : ''} ${s.tall ? 'tall-ui' : ''}">
+            <div class="shot-thumb" data-lightbox-group="pc" data-idx="${idx}">
+              <img src="${s.src}" alt="${s.title}" loading="lazy" />
+              <span class="shot-badge ${s.isNew ? 'new-tag' : ''}">${s.badge}</span>
+            </div>
+            <div class="shot-body">
+              <h3 class="shot-title">${s.title}</h3>
+              <p class="shot-desc">${s.desc}</p>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      function renderMobileGallery() {
+        mobileGallery.innerHTML = mobileShots.map((s, idx) => `
+          <article class="phone-card">
+            <div class="phone-screen" data-lightbox-group="mobile" data-idx="${idx}">
+              <img src="${s.src}" alt="${s.title}" loading="lazy" />
+            </div>
+            <div class="phone-caption">
+              <strong>${s.title}</strong>
+              <span>${s.desc}</span>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      // 分类标签点击
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderPcGallery(btn.dataset.filter);
+        });
+      });
+
+      // 一键复制快捷语法
+      document.querySelectorAll(".copy-chip").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const text = btn.dataset.copy;
+          const tip = btn.querySelector(".copy-tip");
+          try {
+            await navigator.clipboard.writeText(text);
+            tip.textContent = "已复制 ✓";
+          } catch {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+            tip.textContent = "已复制 ✓";
+          }
+          setTimeout(() => { tip.textContent = "复制"; }, 1600);
+        });
+      });
+
+      // 全屏灯箱逻辑
+      const lightbox = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lb-img");
+      const lbText = document.getElementById("lb-text");
+      const lbCounter = document.getElementById("lb-counter");
+      const lbPrev = document.getElementById("lb-prev");
+      const lbNext = document.getElementById("lb-next");
+      let lbItems = [];
+      let lbIndex = 0;
+
+      function openLightbox(items, startIdx) {
+        lbItems = items;
+        lbIndex = startIdx;
+        updateLightbox();
+        lightbox.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      function updateLightbox() {
+        const cur = lbItems[lbIndex];
+        lbImg.src = cur.src;
+        lbImg.alt = cur.caption;
+        lbText.textContent = cur.caption;
+        lbCounter.textContent = lbItems.length > 1 ? `${lbIndex + 1} / ${lbItems.length}` : "";
+        lbPrev.style.display = lbItems.length > 1 ? "grid" : "none";
+        lbNext.style.display = lbItems.length > 1 ? "grid" : "none";
+      }
+
+      function stepLightbox(delta) {
+        if (lbItems.length <= 1) return;
+        lbIndex = (lbIndex + delta + lbItems.length) % lbItems.length;
+        updateLightbox();
+      }
+
+      document.addEventListener("click", (e) => {
+        const trigger = e.target.closest("[data-lightbox-group]");
+        if (!trigger) return;
+        const group = trigger.dataset.lightboxGroup;
+        if (group === "pc") {
+          const list = currentFilter === "featured"
+            ? pcShots.filter(s => s.featured)
+            : pcShots.filter(s => s.cat === currentFilter);
+          openLightbox(list.map(s => ({ src: s.src, caption: `${s.title} — ${s.desc}` })), Number(trigger.dataset.idx));
+        } else if (group === "mobile") {
+          openLightbox(mobileShots.map(s => ({ src: s.src, caption: `手机端 · ${s.title} — ${s.desc}` })), Number(trigger.dataset.idx));
+        } else if (group === "tutorial") {
+          const tuts = Array.from(document.querySelectorAll('[data-lightbox-group="tutorial"]'));
+          const idx = tuts.indexOf(trigger);
+          openLightbox(tuts.map(el => ({ src: el.dataset.src, caption: el.dataset.caption })), Math.max(0, idx));
+        } else {
+          openLightbox([{ src: trigger.dataset.src, caption: trigger.dataset.caption }], 0);
+        }
+      });
+
+      document.getElementById("lb-close").addEventListener("click", closeLightbox);
+      lbPrev.addEventListener("click", () => stepLightbox(-1));
+      lbNext.addEventListener("click", () => stepLightbox(1));
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (!lightbox.classList.contains("open")) return;
+        if (e.key === "Escape") closeLightbox();
+        else if (e.key === "ArrowLeft") stepLightbox(-1);
+        else if (e.key === "ArrowRight") stepLightbox(1);
+      });
+
+      // 移动端灯箱左右滑动切换
+      let touchStartX = 0;
+      lightbox.addEventListener("touchstart", (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+      lightbox.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 45) stepLightbox(dx < 0 ? 1 : -1);
+      }, { passive: true });
+
+      // 导航栏滚动高亮
+      const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
+      const sections = navLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === `#${entry.target.id}`));
+          }
+        });
+      }, { rootMargin: "-35% 0px -55% 0px" });
+      sections.forEach(sec => observer.observe(sec));
+
+      renderPcGallery("featured");
+      renderMobileGallery();
+    })();
+  </script>
+</body>
+</html>
