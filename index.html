@@ -1366,9 +1366,9 @@
         <div class="callout">
           <div class="callout-icon">📌</div>
           <div>
-            <h3>先核对文件：v1.5 主卡 + v1.5 独立皮肤书（双文件完整组合）</h3>
+            <h3>先核对文件：v1.5 主卡（PNG / JSON 二选一）+ v1.5 独立皮肤书</h3>
             <p>
-              本卡由两个文件组成：主卡 <code>碧蓝航线-母港生活-v1.5.json</code>（约 17.5 MB）和独立皮肤书 <code>碧蓝航线-母港生活-皮肤书-v1.5.json</code>（约 4.4 MB）。老玩家升级前请先删掉旧版 v1.4 世界书与皮肤书，再导入新版 v1.5 组合。
+              主卡提供 <code>碧蓝航线-母港生活-v1.5.png</code>（带高清封面，约 24.6 MB）与 <code>碧蓝航线-母港生活-v1.5.json</code>（轻量防转码，约 18.4 MB）两个版本，<strong>内容完全相同，二选一导入即可</strong>；再搭配独立皮肤书 <code>碧蓝航线-母港生活-皮肤书-v1.5.json</code>（约 4.4 MB）。老玩家升级前请先删掉旧版 v1.4 世界书与皮肤书。
             </p>
           </div>
         </div>
@@ -1399,7 +1399,8 @@
                 <h3>导入主卡，并核对全部 5 个角色脚本开关</h3>
               </div>
               <div class="step-text">
-                <p>像平时导入普通角色卡一样，把 <code>碧蓝航线-母港生活-v1.5.json</code> 导入 SillyTavern（文件约 17.5 MB，点击导入后请耐心等几秒，不要重复点击）。</p>
+                <p>从主卡 <code>碧蓝航线-母港生活-v1.5.png</code>（自带封面，推荐电脑端）和 <code>碧蓝航线-母港生活-v1.5.json</code>（轻量防转码，推荐手机端）中<strong>任选其一</strong>导入 SillyTavern。文件较大，点导入后请耐心等几秒，不要重复点击。</p>
+                <p><strong>防坑提醒：</strong>下载 <code>.png</code> 时请务必点击<strong>下载原文件</strong>，不要在预览图上右键或长按保存，否则图片可能被转码丢掉角色卡数据；如果手机端导 PNG 报错，直接换导 <code>.json</code> 版即可。</p>
                 <p>导入完成后，打开<strong>酒馆助手 → 角色脚本</strong>，确认顶部总开关和下方 5 个脚本处于开启状态（参考右侧实机截图）：</p>
                 <table class="script-table">
                   <thead>
@@ -1610,9 +1611,17 @@
           </details>
 
           <details class="faq-item">
+            <summary>导入 PNG 角色卡时提示“未找到角色数据”或格式错误怎么办？</summary>
+            <div class="faq-body">
+              <p>通常是因为在 Discord/浏览器预览图上直接右键或长按保存，图片被自动转成了 WebP 或压缩 JPG，导致嵌入图片里的角色卡数据丢失。</p>
+              <p>解决方法：① 返回下载页点击<strong>下载原文件</strong>再重新导入；② 或者直接改用同期提供的 <code>碧蓝航线-母港生活-v1.5.json</code>，两者内容完全一致，导入后手动换一张喜欢的头像即可。</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
             <summary>导入速度有点慢，或者群像场景 Token 涨得很快怎么办？</summary>
             <div class="faq-body">
-              <p>主卡约 17.5 MB、皮肤书约 4.4 MB，首次导入与初次渲染需要几秒缓冲是正常现象，请勿连点。</p>
+              <p>主卡 PNG 约 24.6 MB（JSON 约 18.4 MB）、皮肤书约 4.4 MB，首次导入与初次渲染需要几秒缓冲是正常现象，请勿连点。</p>
               <p>群像聊天时如果同时提到多位舰娘或舰级，世界书可能一次激活多条档案。请把世界书「扫描深度」设为 <code>4～6</code>、「最大注入条目 / 预算」控制在 <code>6～8 条</code> 左右，就能显著降低单轮 Token 消耗。</p>
             </div>
           </details>
